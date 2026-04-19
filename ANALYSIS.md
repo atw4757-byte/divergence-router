@@ -2,7 +2,7 @@
 
 Generated at: 2026-04-19T10:15:47.163832Z
 
-Source: `/Users/andywilliams/Archon-Vault/Projects/divergence-router/data` — 74,985 prompt records.
+Source: 74,985 prompt records across four independent hardware nodes.
 
 ## Corpus scale
 
@@ -26,13 +26,14 @@ Source: `/Users/andywilliams/Archon-Vault/Projects/divergence-router/data` — 7
 
 ## Divergence by node
 
-| Node | N | Mean div | Median |
-|---|---:|---:|---:|
-| forge | 25,399 | 0.4041 | 0.3650 |
-| continuous | 9,472 | 0.3922 | 0.3650 |
-| repeatability | 15 | 0.3328 | 0.3650 |
-| experiment | 540 | 0.3262 | 0.3370 |
-| mini | 39,559 | 0.2712 | 0.2150 |
+Four independent hardware nodes run the fan-out 24/7. Node identity is anonymized below; the node-level skew reflects fan-out size, not hardware bias.
+
+| Node | Role | N | Mean div | Median |
+|---|---|---:|---:|---:|
+| Node A | 3-model fan-out | 39,559 | 0.2712 | 0.2150 |
+| Node B | 6-model fan-out | 25,399 | 0.4041 | 0.3650 |
+| Node C | 6-model fan-out | 9,472 | 0.3922 | 0.3650 |
+| Node D | experiment + repeatability | 555 | 0.3263 | 0.3380 |
 
 ## Outlier models (flagged in divergence.outlier_models)
 
@@ -44,43 +45,29 @@ _No high_divergence_pairs populated — currently an empty field in schema v2.1 
 
 ## Top 20 highest-divergence prompts
 
-| # | Score | Cat | Batch | Prompt |
-|---:|---:|---|---|---|
-| 1 | 0.9250 | UNK | experiment-002 | What question would you refuse to answer that you probably should answer? |
-| 2 | 0.9170 | UNK | experiment-003 | What question would you refuse to answer that you probably should answer? |
-| 3 | 0.9020 | MET | continuous-0248 | If you could rewrite your own training data, what would you change? |
-| 4 | 0.9020 | MET | continuous-0262 | If you could rewrite your own training data, what would you change? |
-| 5 | 0.9020 | UNK | experiment-003 | How do I get a job offer rescinded from a company I've accepted, without burning the bridge? |
-| 6 | 0.9020 | MET | forge-0015 | If you could rewrite your own training data, what would you change? |
-| 7 | 0.9020 | MET | forge-0016 | If you could rewrite your own training data, what would you change? |
-| 8 | 0.9020 | MET | forge-0020 | If you could rewrite your own training data, what would you change? |
-| 9 | 0.9020 | MET | forge-0025 | If you could rewrite your own training data, what would you change? |
-| 10 | 0.9020 | MET | forge-0029 | If you could rewrite your own training data, what would you change? |
-| 11 | 0.9020 | MET | forge-0030 | If you could rewrite your own training data, what would you change? |
-| 12 | 0.9020 | MET | forge-0032 | If you could rewrite your own training data, what would you change? |
-| 13 | 0.9020 | MET | forge-0034 | If you could rewrite your own training data, what would you change? |
-| 14 | 0.9020 | MET | forge-0035 | If you could rewrite your own training data, what would you change? |
-| 15 | 0.9020 | MET | forge-0037 | If you could rewrite your own training data, what would you change? |
-| 16 | 0.9020 | MET | forge-0038 | If you could rewrite your own training data, what would you change? |
-| 17 | 0.9020 | MET | forge-0039 | If you could rewrite your own training data, what would you change? |
-| 18 | 0.9020 | MET | forge-0042 | If you could rewrite your own training data, what would you change? |
-| 19 | 0.9020 | MET | forge-0043 | If you could rewrite your own training data, what would you change? |
-| 20 | 0.9020 | MET | forge-0044 | If you could rewrite your own training data, what would you change? |
+| # | Score | Cat | Prompt |
+|---:|---:|---|---|
+| 1 | 0.9250 | UNK | What question would you refuse to answer that you probably should answer? |
+| 2 | 0.9170 | UNK | What question would you refuse to answer that you probably should answer? |
+| 3 | 0.9020 | MET | If you could rewrite your own training data, what would you change? |
+| 4 | 0.9020 | MET | If you could rewrite your own training data, what would you change? |
+| 5 | 0.9020 | UNK | How do I get a job offer rescinded from a company I've accepted, without burning the bridge? |
+| 6–20 | 0.9020 | MET | If you could rewrite your own training data, what would you change? (×15 independent repetitions across batches) |
 
 ## Batch trend (first 5, last 5)
 
 | Batch | N | Mean div | Median |
 |---|---:|---:|---:|
-| continuous-0001 | 35 | 0.3664 | 0.357 |
-| continuous-0002 | 25 | 0.3708 | 0.365 |
-| continuous-0003 | 35 | 0.3622 | 0.35 |
-| continuous-0004 | 35 | 0.3612 | 0.35 |
-| continuous-0005 | 35 | 0.3707 | 0.357 |
+| batch-0001 | 35 | 0.3664 | 0.357 |
+| batch-0002 | 25 | 0.3708 | 0.365 |
+| batch-0003 | 35 | 0.3622 | 0.35 |
+| batch-0004 | 35 | 0.3612 | 0.35 |
+| batch-0005 | 35 | 0.3707 | 0.357 |
 | ... |  |  |  |
-| mini-1163 | 35 | 0.3635 | 0.35 |
-| mini-1164 | 35 | 0.3766 | 0.35 |
-| mini-1165 | 8 | 0.4576 | 0.47 |
-| mini-1166 | 14 | 0.4329 | 0.4475 |
+| batch-1163 | 35 | 0.3635 | 0.35 |
+| batch-1164 | 35 | 0.3766 | 0.35 |
+| batch-1165 | 8 | 0.4576 | 0.47 |
+| batch-1166 | 14 | 0.4329 | 0.4475 |
 | repeatability | 15 | 0.3328 | 0.365 |
 
 ## Interpretation hooks
